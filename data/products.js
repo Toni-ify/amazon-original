@@ -469,6 +469,4 @@ const products = [
     priceCents: 2400,
     keywords: ["sweaters", "hoodies", "apparel", "mens"],
   },
-].map((productDetails) => {
-  return new Product(productDetails);
-});
+];
