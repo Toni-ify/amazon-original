@@ -1,0 +1,139 @@
+.amazon-header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  background: rgb(0, 0, 0);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+/* ====== HEADER SECTION ======== */
+/* Left header section */
+.left-header-section {
+  margin: 0.3rem 0 0 0.8rem;
+}
+
+.left-header-link {
+  text-decoration: none;
+  border: 1px solid rgb(0, 0, 0);
+  padding: 2rem 0.3rem 0.1rem 0.3rem;
+  border-radius: 2px;
+}
+
+.left-header-link:hover {
+  border: 1px solid #fff;
+}
+
+.amazon-mobile-img {
+  width: 35px;
+  display: none;
+}
+
+.amazon-logo{
+  width: 100px;
+}
+
+@media (max-width: 575px) {
+  .amazon-mobile-img {
+    display: inline-block;
+  }
+  .amazon-logo{
+    display: none;
+  }
+}
+/* Middle header section */
+.middle-header-section {
+  display: flex;
+  max-width: 850px;
+  justify-content: center;
+  align-items: center;
+  margin: 0 3rem 0 0.7rem;
+  flex: 1;
+}
+
+.search-bar {
+  height: 45px;
+  flex: 1;
+  width: 0;
+  padding-left: 0.8rem;
+  font-size: 1rem;
+  border-radius: 5px 0 0 5px;
+  border: none;
+}
+
+.search-btn {
+  height: 45px;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  background: rgb(246, 178, 33);
+  padding: 0 0.8rem;
+}
+
+.search-icon {
+  width: 22px;
+}
+
+/* Right header section */
+
+.right-header-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 1rem 0 -1.5rem;
+}
+/* Returns & Orders */
+.returns-orders-link {
+  text-decoration: none;
+  border: 1px solid rgb(0, 0, 0);
+  color: #fff;
+  padding: 0.3rem;
+  border-radius: 2px;
+}
+
+.returns-orders-link:hover {
+  border: 1px solid #fff;
+}
+
+.returns {
+  font-size: small;
+}
+
+.orders {
+  font-weight: 700;
+}
+
+/* Cart */
+.cart-link {
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgb(0, 0, 0);
+  padding: 0.3rem 2.6rem 0.3rem 0.3rem;
+  position: relative;
+  border-radius: 2px;
+}
+
+.cart-link:hover {
+  border: 1px solid #fff;
+}
+
+.cart-icon {
+  width: 50px;
+}
+
+.cart-text {
+  font-weight: 700;
+  font-size: 0.9rem;
+  position: absolute;
+  top: 1.4rem;
+  left: 3.5rem;
+}
+
+.cart-count {
+  font-weight: 700;
+  color: orange;
+  position: absolute;
+  top: 0.2rem;
+  left: 2rem;
+}

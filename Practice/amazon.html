@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Practice Project</title>
+
+    <!-- Roboto font loaded google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- css files linked to this page -->
+    <link rel="stylesheet" href="/Practice/styles/amazon.css" />
+    <link rel="stylesheet" href="/Practice/styles/amazon-header.css" />
+    <link rel="stylesheet" href="/Practice/styles/general.css" />
+  </head>
+  <body>
+    <header class="amazon-header-container">
+      <!-- left-header-section -->
+      <div class="left-header-section">
+        <a href="" class="left-header-link">
+          <img
+            src="/images/amazon-mobile-logo-white.png"
+            alt=""
+            class="amazon-mobile-img"
+          />
+          <img src="/images/amazon-logo-white.png" alt="" class="amazon-logo" />
+        </a>
+      </div>
+      <!-- middle-header-section -->
+      <div class="middle-header-section">
+        <input type="text" class="search-bar" placeholder="Search" />
+        <button class="search-btn">
+          <img
+            src="/images/icons/search-icon.png"
+            alt="search-icon"
+            class="search-icon"
+          />
+        </button>
+      </div>
+      <!-- right-header-section -->
+      <div class="right-header-section">
+        <a href="/Practice/orders.html" class="returns-orders-link">
+          <div class="returns">Returns</div>
+          <div class="orders">& Orders</div>
+        </a>
+        <a href="/Practice/checkout.html" class="cart-link">
+          <img src="/images/icons/cart-icon.png" alt="" class="cart-icon" />
+          <div class="cart-text">Cart</div>
+          <div class="cart-count js-cart-count"></div>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="products-container js-products-container">
+      <div class="product">
+        <div class="product-img-container">
+          <img
+            src="../images/products/athletic-cotton-socks-6-pairs.jpg"
+            class="product-img"
+          />
+        </div>
+
+        <div class="product-details">
+          <div class="product-name">
+            Black and Gray Athletic Cotton Socks - 6 Pairs
+          </div>
+          <div class="rating-and-count">
+            <div class="rating-container">
+              <img
+                src="/images/ratings/rating-45.png"
+                alt="rating-image"
+                class="rating"
+              />
+            </div>
+            <div class="count">87</div>
+          </div>
+
+          <div class="price">$10.90</div>
+
+          <div class="product-quantity-container">
+            <select
+              class="js-quantity-selector-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+        <div
+          class="added-to-cart js-added-to-cart-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+        >
+          <img src="/images/icons/checkmark.png" />
+          Added
+        </div>
+        <div class="cart-btn-container">
+          <button
+            class="cart-btn js-cart-btn"
+            data-product-id="e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img-container">
+          <img
+            src="../images/products/intermediate-composite-basketball.jpg"
+            class="product-img"
+          />
+        </div>
+
+        <div class="product-details">
+          <div class="product-name">Intermediate Size Basketball</div>
+          <div class="rating-and-count">
+            <div class="rating-container">
+              <img
+                src="/images/ratings/rating-40.png"
+                alt="rating-image"
+                class="rating"
+              />
+            </div>
+            <div class="count">127</div>
+          </div>
+
+          <div class="price">$20.95</div>
+
+          <div class="product-quantity-container">
+            <select
+              class="js-quantity-selector-15b6fc6f-327a-4ec4-896f-486349e85a3d"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+        <div
+          class="added-to-cart js-added-to-cart-15b6fc6f-327a-4ec4-896f-486349e85a3d"
+        >
+          <img src="/images/icons/checkmark.png" />
+          Added
+        </div>
+        <div class="cart-btn-container">
+          <button
+            class="cart-btn js-cart-btn"
+            data-product-id="15b6fc6f-327a-4ec4-896f-486349e85a3d"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+      <div class="product">
+        <div class="product-img-container">
+          <img
+            src="../images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg"
+            class="product-img"
+          />
+        </div>
+
+        <div class="product-details">
+          <div class="product-name">Adults Plain Cotton T-Shirt - 2 Pack</div>
+          <div class="rating-and-count">
+            <div class="rating-container">
+              <img
+                src="/images/ratings/rating-45.png"
+                alt="rating-image"
+                class="rating"
+              />
+            </div>
+            <div class="count">56</div>
+          </div>
+
+          <div class="price">$7.99</div>
+
+          <div class="product-quantity-container">
+            <select
+              class="js-quantity-selector-83d4ca15-0f35-48f5-b7a3-1ea210004f2e"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+        <div
+          class="added-to-cart js-added-to-cart-83d4ca15-0f35-48f5-b7a3-1ea210004f2e"
+        >
+          <img src="/images/icons/checkmark.png" />
+          Added
+        </div>
+        <div class="cart-btn-container">
+          <button
+            class="cart-btn js-cart-btn"
+            data-product-id="83d4ca15-0f35-48f5-b7a3-1ea210004f2e"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="scripts/amazon.js"></script>
+  </body>
+</html>

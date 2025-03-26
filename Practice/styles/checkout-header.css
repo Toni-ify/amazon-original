@@ -1,0 +1,72 @@
+.header-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    background-color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding-left: 2rem;
+    padding-right: 2rem;
+     border: 1px solid black;
+}
+
+/* Left header section */
+.left-header-link-section{
+    text-decoration: none;
+    cursor: pointer;
+    width: 100px;
+    padding-top: 0.5rem;
+    /* border: 1px solid black; */
+}
+
+.amazon-logo-img{
+    width: 100%;
+}
+
+.amazon-mobile-img{
+    display: none;
+}
+
+/* Middle header section */
+.middle-header-section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.checkout-text{
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: rgb(14, 12, 12);
+}
+
+.round-bracket{
+    margin-left: 0.2rem;
+    font-size: 1.5rem;
+    color: rgb(14, 12, 12);
+}
+
+.items-count{
+    text-decoration: none;
+    color: rgb(9, 100, 100);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .left-header-link-section{
+        width: 35px;
+    }
+    .amazon-logo-img{
+        display: none;
+    }
+
+    .amazon-mobile-img{
+        display: inline-block;
+        width: 100%;
+    }
+    
+}
