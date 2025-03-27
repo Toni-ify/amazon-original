@@ -41,7 +41,7 @@ function renderProductsHtml() {
           </div>
         </div>
         <div
-          class="added-to-cart js-added-to-cart-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+          class="hide-added-to-cart js-added-to-cart js-added-to-cart-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
         >
           <img src="/images/icons/checkmark.png" />
           Added
@@ -67,6 +67,8 @@ let cartCount = 0;
 addBtnList.forEach((addBtnHtml) => {
   addBtnHtml.addEventListener("click", () => {
     const cartCountEle = document.querySelector(".js-cart-count");
+    // const addedEle = document.querySelector(".js-added-to-cart");
+    // addedEle.classList.add(".show-added-to-cart");
     cartCount++;
     cartCountEle.innerText = cartCount;
   });

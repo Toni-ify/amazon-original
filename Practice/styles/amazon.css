@@ -91,8 +91,16 @@
   background-color: rgb(243, 243, 243);
 }
 
-.added-to-cart {
+/* .hide-added-to-cart {
   opacity: 0;
+  display: flex;
+  align-items: center;
+  color: rgb(7, 104, 73);
+  font-size: 1.2rem;
+} */
+
+.show-added-to-cart {
+  /* opacity: 0; */
   display: flex;
   align-items: center;
   color: rgb(7, 104, 73);
