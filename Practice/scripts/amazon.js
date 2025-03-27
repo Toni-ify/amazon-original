@@ -41,7 +41,7 @@ function renderProductsHtml() {
           </div>
         </div>
         <div
-          class="hide-added-to-cart js-added-to-cart js-added-to-cart-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+          class="added-to-cart js-added-to-cart js-added-to-cart-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
         >
           <img src="/images/icons/checkmark.png" />
           Added
@@ -49,7 +49,7 @@ function renderProductsHtml() {
         <div class="cart-btn-container">
           <button
             class="cart-btn js-cart-btn"
-            data-product-id="e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+            data-product-name="${value.name}"
           >
             Add to Cart
           </button>
@@ -63,14 +63,40 @@ function renderProductsHtml() {
 renderProductsHtml();
 
 const addBtnList = document.querySelectorAll(".js-cart-btn");
-let cartCount = 0;
+
 addBtnList.forEach((addBtnHtml) => {
   addBtnHtml.addEventListener("click", () => {
     const cartCountEle = document.querySelector(".js-cart-count");
-    // const addedEle = document.querySelector(".js-added-to-cart");
-    // addedEle.classList.add(".show-added-to-cart");
-    cartCount++;
-    cartCountEle.innerText = cartCount;
-    console.log("add");
+    const { productName } = addBtnHtml.dataset;
+
+    let ProductQtyObj;
+
+    // Check if product in cart.
+    cart.forEach((productQtyObj) => {
+      if (productQtyObj.productName === productName) {
+        ProductQtyObj = productQtyObj;
+      }
+    });
+
+    // If product in cart, update the quantity or add new product if not found.
+    if (ProductQtyObj) {
+      ProductQtyObj.quantity += 1;
+    } else {
+      const productQty = {
+        productName,
+        quantity: 1,
+      };
+      cart.push(productQty);
+    }
+
+    // Sum total product quantities in the cart list.
+    let totalProductQty = 0;
+    cart.forEach((productQtyObj) => {
+      totalProductQty += productQtyObj.quantity;
+    });
+
+    // Show the total product quantity on the web page via DOM.
+    cartCountEle.innerText = totalProductQty;
+    console.log(cart);
   });
 });
