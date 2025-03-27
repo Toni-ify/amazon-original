@@ -71,5 +71,6 @@ addBtnList.forEach((addBtnHtml) => {
     // addedEle.classList.add(".show-added-to-cart");
     cartCount++;
     cartCountEle.innerText = cartCount;
+    console.log("add");
   });
 });

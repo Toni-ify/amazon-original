@@ -99,13 +99,13 @@
   font-size: 1.2rem;
 } */
 
-.show-added-to-cart {
-  /* opacity: 0; */
+/* .show-added-to-cart {
+  opacity: 0;
   display: flex;
   align-items: center;
   color: rgb(7, 104, 73);
   font-size: 1.2rem;
-}
+} */
 
 .added-to-cart img {
   width: 25px;
