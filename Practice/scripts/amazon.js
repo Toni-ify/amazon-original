@@ -66,7 +66,6 @@ const addBtnList = document.querySelectorAll(".js-cart-btn");
 
 addBtnList.forEach((button, index) => {
   button.addEventListener("click", () => {
-    const cartCountEle = document.querySelector(".js-cart-count");
     const { productId } = button.dataset;
 
     // Get the value inside the selector element via the DOM.
@@ -99,13 +98,13 @@ addBtnList.forEach((button, index) => {
     }
 
     // Sum total product quantities in the cart list.
-    let totalProductQty = 0;
-    cart.forEach((productQtyObj) => {
-      totalProductQty += productQtyObj.quantity;
+    let cartQuantity = 0;
+    cart.forEach((item) => {
+      cartQuantity += item.quantity;
     });
 
     // Show the total product quantity on the web page via DOM.
-    cartCountEle.innerText = totalProductQty;
+    document.querySelector(".js-cart-count").innerText = cartQuantity;
 
     // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
     const addedCartEle = document.querySelectorAll(".js-added-to-cart");
