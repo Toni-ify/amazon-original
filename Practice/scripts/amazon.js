@@ -1,35 +1,35 @@
 function renderProductsHtml() {
   const productsEle = document.querySelector(".js-products-container");
   let html = "";
-  products.forEach((value) => {
+  products.forEach((product) => {
     html += `<div class="product">
         <div class="product-img-container">
           <img
-            src="../${value.image}"
+            src="../${product.image}"
             class="product-img"
           />
         </div>
 
         <div class="product-details">
           <div class="product-name">
-            ${value.name}
+            ${product.name}
           </div>
           <div class="rating-and-count">
             <div class="rating-container">
               <img
-                src="/images/ratings/rating-${value.rating.stars * 10}.png"
+                src="/images/ratings/rating-${product.rating.stars * 10}.png"
                 alt="rating-image"
                 class="rating"
               />
             </div>
-            <div class="count">${value.rating.count}</div>
+            <div class="count">${product.rating.count}</div>
           </div>
 
-          <div class="price">$${value.priceCents / 100}</div>
+          <div class="price">$${(product.priceCents / 100).toFixed(2)}</div>
 
           <div class="product-quantity-container">
             <select
-              class="js-quantity-selector-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+              class="js-quantity-selector"
             >
               <option value="1">1</option>
               <option value="2">2</option>
@@ -41,7 +41,7 @@ function renderProductsHtml() {
           </div>
         </div>
         <div
-          class="added-to-cart js-added-to-cart js-added-to-cart-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+          class="hidden-added-to-cart js-added-to-cart"
         >
           <img src="/images/icons/checkmark.png" />
           Added
@@ -49,7 +49,7 @@ function renderProductsHtml() {
         <div class="cart-btn-container">
           <button
             class="cart-btn js-cart-btn"
-            data-product-name="${value.name}"
+            data-product-id="${product.id}"
           >
             Add to Cart
           </button>
@@ -64,29 +64,38 @@ renderProductsHtml();
 
 const addBtnList = document.querySelectorAll(".js-cart-btn");
 
-addBtnList.forEach((addBtnHtml) => {
-  addBtnHtml.addEventListener("click", () => {
+addBtnList.forEach((button, index) => {
+  button.addEventListener("click", () => {
     const cartCountEle = document.querySelector(".js-cart-count");
-    const { productName } = addBtnHtml.dataset;
+    const { productId } = button.dataset;
 
-    let ProductQtyObj;
+    // Get the value inside the selector element via the DOM.
+    let itemQnt;
+    const quantitySelectorEle = document.querySelectorAll(
+      ".js-quantity-selector"
+    );
+    quantitySelectorEle.forEach((qtySelecttorHtml, index2) => {
+      if (index === index2) {
+        itemQnt = Number(qtySelecttorHtml.value);
+      }
+    });
 
     // Check if product in cart.
-    cart.forEach((productQtyObj) => {
-      if (productQtyObj.productName === productName) {
-        ProductQtyObj = productQtyObj;
+    let matchingItem;
+    cart.forEach((item) => {
+      if (item.productId === productId) {
+        matchingItem = item;
       }
     });
 
     // If product in cart, update the quantity or add new product if not found.
-    if (ProductQtyObj) {
-      ProductQtyObj.quantity += 1;
+    if (matchingItem) {
+      matchingItem.quantity += 1;
     } else {
-      const productQty = {
-        productName,
-        quantity: 1,
-      };
-      cart.push(productQty);
+      cart.push({
+        productId: productId,
+        quantity: itemQnt,
+      });
     }
 
     // Sum total product quantities in the cart list.
@@ -97,6 +106,20 @@ addBtnList.forEach((addBtnHtml) => {
 
     // Show the total product quantity on the web page via DOM.
     cartCountEle.innerText = totalProductQty;
-    console.log(cart);
+
+    // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
+    const addedCartEle = document.querySelectorAll(".js-added-to-cart");
+    addedCartEle.forEach((html, index1) => {
+      const name = html.dataset.productName;
+      if (index === index1) {
+        // Show content
+        html.style.opacity = 1;
+
+        // Hide it after 1 second
+        setTimeout(() => {
+          html.style.opacity = 0;
+        }, 1000);
+      }
+    });
   });
 });
