@@ -29,7 +29,7 @@ function renderProductsHtml() {
 
           <div class="product-quantity-container">
             <select
-              class="js-quantity-selector"
+              class="js-quantity-selector-${product.id}"
             >
               <option value="1">1</option>
               <option value="2">2</option>
@@ -41,7 +41,7 @@ function renderProductsHtml() {
           </div>
         </div>
         <div
-          class="hidden-added-to-cart js-added-to-cart"
+          class="hidden-added-to-cart js-added-to-cart-${product.id}"
         >
           <img src="/images/icons/checkmark.png" />
           Added
@@ -70,14 +70,10 @@ addBtnList.forEach((button, index) => {
 
     // Get the value inside the selector element via the DOM.
     let itemQnt;
-    const quantitySelectorEle = document.querySelectorAll(
-      ".js-quantity-selector"
+    const quantitySelectorEle = document.querySelector(
+      `.js-quantity-selector-${productId}`
     );
-    quantitySelectorEle.forEach((qtySelecttorHtml, index2) => {
-      if (index === index2) {
-        itemQnt = Number(qtySelecttorHtml.value);
-      }
-    });
+    itemQnt = Number(quantitySelectorEle.value);
 
     // Check if product in cart.
     let matchingItem;
@@ -106,19 +102,15 @@ addBtnList.forEach((button, index) => {
     // Show the total product quantity on the web page via DOM.
     document.querySelector(".js-cart-count").innerText = cartQuantity;
 
-    // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
-    const addedCartEle = document.querySelectorAll(".js-added-to-cart");
-    addedCartEle.forEach((html, index1) => {
-      const name = html.dataset.productName;
-      if (index === index1) {
-        // Show content
-        html.style.opacity = 1;
+    // Get the hidden content element via DOM.
+    const hiddenContent = document.querySelector(
+      `.js-added-to-cart-${productId}`
+    );
 
-        // Hide it after 1 second
-        setTimeout(() => {
-          html.style.opacity = 0;
-        }, 1000);
-      }
-    });
+    // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
+    hiddenContent.style.opacity = 1; // Show content
+    setTimeout(() => {
+      hiddenContent.style.opacity = 0;
+    }, 1000); // Hide it after 1 second
   });
 });
