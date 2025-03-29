@@ -1,7 +1,6 @@
 import {
   cart,
   getProduct,
-  saveToStorage,
   updateCart,
   sumCartQuantity,
 } from "../../data/cart.js";
