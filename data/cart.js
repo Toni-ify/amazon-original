@@ -1,4 +1,4 @@
-let cart = JSON.parse(localStorage.getItem("cart"));
+export let cart = JSON.parse(localStorage.getItem("cart"));
 
 if (cart === null) {
   cart = [
@@ -10,5 +10,3 @@ if (cart === null) {
 
 // Store cart item(s) in local storage.
 localStorage.setItem("cart", JSON.stringify(cart));
-
-console.log(cart);
