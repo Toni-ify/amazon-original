@@ -1,8 +1,8 @@
 import { cart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 
+let html = "";
 cart.forEach((item) => {
-  let html;
   let matchingProduct;
   products.forEach((product) => {
     if (product.id === item.productId) {
@@ -10,9 +10,7 @@ cart.forEach((item) => {
     }
   });
 
-  html += `<div
-            class="cart-container js-cart-container js-cart-container"
-          >
+  html += `<div class="cart-container js-cart-container">
             <div class="delivery-date-title">
               Delivery date: Friday, 4 April
             </div>
@@ -20,7 +18,8 @@ cart.forEach((item) => {
             <div class="product-details-container">
               <div class="product-img-container">
                 <img
-                  src="../${matchingProduct.image}"
+                  src="/${matchingProduct.image}"
+                  class="product-img"
                 />
               </div>
 
@@ -37,7 +36,7 @@ cart.forEach((item) => {
                   Qantity:
                   <span
                     class="product-qnty js-product-qnty"
-                    ></span
+                    >${item.quantity}</span
                   >
                   <span
                     class="update-link link js-update-link"
@@ -115,8 +114,7 @@ cart.forEach((item) => {
             </div>
           </div>`;
 
-  document.querySelector(".js-order-summary").innerHTML = html;
-
   console.log(matchingProduct);
-  console.log(html);
 });
+document.querySelector(".js-order-summary").innerHTML = html;
+console.log(html);

@@ -1,4 +1,10 @@
-import { cart } from "../../data/cart.js";
+import {
+  cart,
+  getProduct,
+  saveToStorage,
+  updateCart,
+  sumCartQuantity,
+} from "../../data/cart.js";
 import { products } from "../../data/products.js";
 
 function renderProductsHtml() {
@@ -65,6 +71,8 @@ function renderProductsHtml() {
 
 renderProductsHtml();
 
+const cartTotal = document.querySelector(".js-cart-count");
+
 const buttonElements = document.querySelectorAll(".js-cart-btn");
 
 buttonElements.forEach((button, index) => {
@@ -78,32 +86,14 @@ buttonElements.forEach((button, index) => {
     );
     itemQnt = Number(quantitySelectorEle.value);
 
-    // Check if product in cart.
-    let matchingItem;
-    cart.forEach((item) => {
-      if (item.productId === productId) {
-        matchingItem = item;
-      }
-    });
+    // Get matching item.
+    let matchingItem = getProduct(productId);
 
     // If product in cart, update the quantity or add new product if not found.
-    if (matchingItem) {
-      matchingItem.quantity += 1;
-    } else {
-      cart.push({
-        productId: productId,
-        quantity: itemQnt,
-      });
-    }
-
-    // Sum total product quantities in the cart list.
-    let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
+    updateCart(matchingItem, productId, itemQnt);
 
     // Show the total product quantity on the web page via DOM.
-    document.querySelector(".js-cart-count").innerText = cartQuantity;
+    cartTotal.innerHTML = sumCartQuantity();
 
     // Get the hidden content element via DOM.
     const hiddenContent = document.querySelector(
@@ -115,5 +105,9 @@ buttonElements.forEach((button, index) => {
     setTimeout(() => {
       hiddenContent.style.opacity = 0;
     }, 1000); // Hide it after 1 second
+    console.log(cart);
   });
 });
+
+// Show the total product quantity on the web page via DOM.
+cartTotal.innerHTML = sumCartQuantity();
