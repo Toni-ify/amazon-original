@@ -62,9 +62,9 @@ function renderProductsHtml() {
 
 renderProductsHtml();
 
-const addBtnList = document.querySelectorAll(".js-cart-btn");
+const buttonElements = document.querySelectorAll(".js-cart-btn");
 
-addBtnList.forEach((button, index) => {
+buttonElements.forEach((button, index) => {
   button.addEventListener("click", () => {
     const { productId } = button.dataset;
 
