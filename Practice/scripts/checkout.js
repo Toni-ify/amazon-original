@@ -186,6 +186,9 @@ const deleteEle = document.querySelectorAll(".js-delete-link");
 deleteEle.forEach((deletehtml) => {
   deletehtml.addEventListener("click", () => {
     const { productId } = deletehtml.dataset;
+
     removeFromCart(productId);
+    const container = document.querySelector(`.js-cart-container-${productId}`);
+    container.remove();
   });
 });
