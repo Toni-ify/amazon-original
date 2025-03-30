@@ -1,4 +1,4 @@
-import { cart, addToCart } from "../../data/cart.js";
+import { cart, addToCart, removeFromCart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
@@ -13,7 +13,9 @@ function renderCheckoutHtml() {
       }
     });
 
-    checkoutHTML += `<div class="cart-container js-cart-container">
+    checkoutHTML += `<div class="cart-container js-cart-container-${
+      matchingProduct.id
+    }">
                 <div class="delivery-date-title">
                   Delivery date: Friday, 4 April
                 </div>
@@ -63,7 +65,9 @@ function renderCheckoutHtml() {
                         data-product-id="${matchingProduct.id}">Save</span
                       >
                       <span
-                        class="delete-link link js-delete-link"
+                        class="delete-link link js-delete-link" data-product-id= "${
+                          matchingProduct.id
+                        }"
                         
                         >Delete</span
                       >
@@ -175,3 +179,13 @@ updateEle.forEach((update) => {
 //     console.log("save");
 //   });
 // });
+
+// Select all the 'Delete' element from the web page via DOM.
+const deleteEle = document.querySelectorAll(".js-delete-link");
+
+deleteEle.forEach((deletehtml) => {
+  deletehtml.addEventListener("click", () => {
+    const { productId } = deletehtml.dataset;
+    removeFromCart(productId);
+  });
+});
