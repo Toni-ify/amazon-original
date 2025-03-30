@@ -8,27 +8,23 @@ if (cart === null) {
   ];
 }
 
-export function getProduct(productId) {
-  // Check if product in cart.
-  let matchingItem;
-  cart.forEach((item) => {
-    if (item.productId === productId) {
-      matchingItem = item;
-    }
-  });
-
-  return matchingItem;
-}
-
 export function saveToStorage() {
   // Store cart item(s) in local storage.
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-export function updateCart(matchingItem, productId, itemQnt) {
+export function addToCart(productId, itemQnt) {
+  // Check if product in cart.
+  let matchingItem;
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      matchingItem = cartItem;
+    }
+  });
+
   // If product in cart, update the quantity or add new product if not found.
   if (matchingItem) {
-    matchingItem.quantity += 1;
+    matchingItem.quantity += itemQnt;
     saveToStorage();
   } else {
     cart.push({
@@ -39,7 +35,7 @@ export function updateCart(matchingItem, productId, itemQnt) {
   }
 }
 
-export function sumCartQuantity() {
+export function updateCartQuantity() {
   // Sum total product quantities in the cart list.
   let cartQuantity = 0;
   cart.forEach((item) => {
@@ -47,4 +43,18 @@ export function sumCartQuantity() {
   });
 
   return cartQuantity;
+}
+
+export function showHiddenContent(productId) {
+  // Get the hidden content element via DOM.
+  const hiddenContent = document.querySelector(
+    `.js-added-to-cart-${productId}`
+  );
+
+  // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
+  hiddenContent.style.opacity = 1; // Show content
+  setTimeout(() => {
+    hiddenContent.style.opacity = 0;
+  }, 1000); // Hide it after 1 second
+  console.log(cart);
 }

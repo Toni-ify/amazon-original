@@ -1,4 +1,4 @@
-import { cart } from "../../data/cart.js";
+import { cart, addToCart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 
 function renderCheckoutHtml() {
@@ -33,7 +33,9 @@ function renderCheckoutHtml() {
                       matchingProduct.priceCents / 100
                     ).toFixed(2)}</div>
                     <div
-                      class="quantity-update-delete js-product-quantity"
+                      class="quantity-update-delete js-product-quantity-${
+                        matchingProduct.id
+                      }"
                     >
                       Qantity:
                       <span
@@ -41,17 +43,23 @@ function renderCheckoutHtml() {
                         >${item.quantity}</span
                       >
                       <span
-                        class="update-link link js-update-link"
+                        class="update-link link js-update-link" data-product-id="${
+                          matchingProduct.id
+                        }"
                     
                         >Update</span
                       >
                       <input
-                        class="quantity-input js-quantity-input"
+                        class="quantity-input js-quantity-input-${
+                          matchingProduct.id
+                        }"
                       />
                       <span
-                        class="save-quantity-link js-save-quantity-link js-save-quantity"
+                        class="save-quantity-link js-save-quantity-link-${
+                          matchingProduct.id
+                        } js-save-quantity"
                         
-                        >Save</span
+                        data-product-id="${matchingProduct.id}">Save</span
                       >
                       <span
                         class="delete-link link js-delete-link"
@@ -120,3 +128,49 @@ function renderCheckoutHtml() {
 }
 
 renderCheckoutHtml();
+
+const updateEle = document.querySelectorAll(".js-update-link");
+updateEle.forEach((update) => {
+  update.addEventListener("click", () => {
+    const { productId } = update.dataset;
+
+    const updateDeleEle = document.querySelector(
+      `.js-product-quantity-${productId}`
+    );
+    const saveEle = document.querySelector(
+      `.js-save-quantity-link-${productId}`
+    );
+    const inputEle = document.querySelector(`.js-quantity-input-${productId}`);
+
+    updateDeleEle.classList.add("is-editing-quantity");
+
+    saveEle.addEventListener("click", () => {
+      const itemQnty = Number(inputEle.value);
+      console.log(itemQnty);
+      addToCart(productId, itemQnty);
+
+      updateDeleEle.classList.remove("is-editing-quantity");
+      renderCheckoutHtml();
+    });
+  });
+});
+
+// const saveEle = document.querySelectorAll(".save-quantity-link");
+// saveEle.forEach((save) => {
+//   save.addEventListener("click", () => {
+//     const { productId } = save.dataset;
+
+//     const updateDeleEle = document.querySelector(
+//       `.js-product-quantity-${productId}`
+//     );
+//     const inputEle = document.querySelector(`.js-quantity-input-${productId}`);
+
+//     const itemQnty = Number(inputEle.value);
+//     console.log(itemQnty);
+//     addToCart(productId, itemQnty);
+//     updateDeleEle.classList.remove("is-editing-quantity");
+
+//     renderCheckoutHtml();
+//     console.log("save");
+//   });
+// });
