@@ -1,13 +1,14 @@
 import { cart, addToCart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 
 function renderCheckoutHtml() {
   // Check if item in cart matches product in products list. if true use the data in product to generate the checkout html.
   let checkoutHTML = "";
-  cart.forEach((item) => {
+  cart.forEach((cartItem) => {
     let matchingProduct;
     products.forEach((product) => {
-      if (product.id === item.productId) {
+      if (product.id === cartItem.productId) {
         matchingProduct = product;
       }
     });
@@ -29,9 +30,9 @@ function renderCheckoutHtml() {
                     <div class="product-name margin-bottom">
                       ${matchingProduct.name}
                     </div>
-                    <div class="product-price margin-bottom">$${(
-                      matchingProduct.priceCents / 100
-                    ).toFixed(2)}</div>
+                    <div class="product-price margin-bottom">$${formatCurrency(
+                      matchingProduct.priceCents
+                    )}</div>
                     <div
                       class="quantity-update-delete js-product-quantity-${
                         matchingProduct.id
@@ -40,7 +41,7 @@ function renderCheckoutHtml() {
                       Qantity:
                       <span
                         class="product-qnty js-product-qnty"
-                        >${item.quantity}</span
+                        >${cartItem.quantity}</span
                       >
                       <span
                         class="update-link link js-update-link" data-product-id="${
@@ -81,7 +82,7 @@ function renderCheckoutHtml() {
                     >
                       <input
                         type="radio"
-                        name="delivery-option-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+                        name="delivery-option-${matchingProduct.id}"
                         checked=""
                         class="delivery-option-input"
                       />
@@ -92,12 +93,12 @@ function renderCheckoutHtml() {
                     </div>
                     <div
                       class="delivery-option js-delivery-option"
-                      data-product-id="e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+                      data-product-id=""
                       data-delivery-option-id="2"
                     >
                       <input
                         type="radio"
-                        name="delivery-option-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+                        name="delivery-option-${matchingProduct.id}"
                         class="delivery-option-input"
                       />
                       <div>
@@ -107,12 +108,12 @@ function renderCheckoutHtml() {
                     </div>
                     <div
                       class="delivery-option js-delivery-option"
-                      data-product-id="e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+                      data-product-id=""
                       data-delivery-option-id="3"
                     >
                       <input
                         type="radio"
-                        name="delivery-option-e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
+                        name="delivery-option-${matchingProduct.id}"
                         class="delivery-option-input"
                       />
                       <div>

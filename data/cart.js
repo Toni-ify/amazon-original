@@ -34,27 +34,3 @@ export function addToCart(productId, itemQnt) {
     saveToStorage();
   }
 }
-
-export function updateCartQuantity() {
-  // Sum total product quantities in the cart list.
-  let cartQuantity = 0;
-  cart.forEach((item) => {
-    cartQuantity += item.quantity;
-  });
-
-  return cartQuantity;
-}
-
-export function showHiddenContent(productId) {
-  // Get the hidden content element via DOM.
-  const hiddenContent = document.querySelector(
-    `.js-added-to-cart-${productId}`
-  );
-
-  // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
-  hiddenContent.style.opacity = 1; // Show content
-  setTimeout(() => {
-    hiddenContent.style.opacity = 0;
-  }, 1000); // Hide it after 1 second
-  console.log(cart);
-}

@@ -1,10 +1,6 @@
-import {
-  cart,
-  addToCart,
-  updateCartQuantity,
-  showHiddenContent,
-} from "../../data/cart.js";
+import { cart, addToCart } from "../../data/cart.js";
 import { products } from "../../data/products.js";
+import { formatCurrency } from "./utils/money.js";
 
 function renderProductsHtml() {
   const productsEle = document.querySelector(".js-products-container");
@@ -33,7 +29,7 @@ function renderProductsHtml() {
             <div class="count">${product.rating.count}</div>
           </div>
 
-          <div class="price">$${(product.priceCents / 100).toFixed(2)}</div>
+          <div class="price">$${formatCurrency(product.priceCents)}</div>
 
           <div class="product-quantity-container">
             <select
@@ -70,7 +66,30 @@ function renderProductsHtml() {
 
 renderProductsHtml();
 
-const cartTotal = document.querySelector(".js-cart-count");
+function showHiddenContent(productId) {
+  // Get the hidden content element via DOM.
+  const hiddenContent = document.querySelector(
+    `.js-added-to-cart-${productId}`
+  );
+
+  // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
+  hiddenContent.style.opacity = 1; // Show content
+  setTimeout(() => {
+    hiddenContent.style.opacity = 0;
+  }, 1000); // Hide it after 1 second
+  console.log(cart);
+}
+
+function updateCartQuantity() {
+  // Sum total product quantities in the cart list.
+  let cartQuantity = 0;
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
+  });
+
+  // Show the total product quantity on the web page via DOM.
+  document.querySelector(".js-cart-count").innerHTML = cartQuantity;
+}
 
 const buttonElements = document.querySelectorAll(".js-cart-btn");
 
@@ -87,12 +106,7 @@ buttonElements.forEach((button, index) => {
 
     // Get item and add to cart.
     addToCart(productId, itemQnt);
-
-    // Show the total product quantity on the web page via DOM.
-    cartTotal.innerHTML = updateCartQuantity();
+    updateCartQuantity();
     showHiddenContent(productId);
   });
 });
-
-// Show the total product quantity on the web page via DOM.
-cartTotal.innerHTML = updateCartQuantity();
