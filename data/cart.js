@@ -25,21 +25,28 @@ export function addToCart(productId, itemQnt) {
   // If product in cart, update the quantity or add new product if not found.
   if (matchingItem) {
     matchingItem.quantity += itemQnt;
-    saveToStorage();
   } else {
     cart.push({
       productId: productId,
       quantity: itemQnt,
     });
-    saveToStorage();
   }
+
+  saveToStorage();
 }
 
 export function removeFromCart(productId) {
   cart.forEach((cartItem, index) => {
     if (cartItem.productId === productId) {
       cart.splice(index, 1);
-      saveToStorage();
     }
+  });
+  saveToStorage();
+}
+
+export function calculateCartQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
   });
 }

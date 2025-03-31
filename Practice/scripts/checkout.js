@@ -1,4 +1,9 @@
-import { cart, addToCart, removeFromCart } from "../../data/cart.js";
+import {
+  cart,
+  addToCart,
+  removeFromCart,
+  calculateCartQuantity,
+} from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
@@ -134,6 +139,22 @@ function renderCheckoutHtml() {
 
 renderCheckoutHtml();
 
+function updateCartQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+
+  document.querySelector(
+    ".js-round-bracket"
+  ).innerHTML = ` (<a href="/Practice/tracking.html" class="items-count js-items-count"
+            >${cartQuantity} items</a
+          >)`;
+  console.log(cartQuantity);
+}
+
+updateCartQuantity();
+
 const updateEle = document.querySelectorAll(".js-update-link");
 updateEle.forEach((update) => {
   update.addEventListener("click", () => {
@@ -190,5 +211,6 @@ deleteEle.forEach((deletehtml) => {
     removeFromCart(productId);
     const container = document.querySelector(`.js-cart-container-${productId}`);
     container.remove();
+    updateCartQuantity();
   });
 });
