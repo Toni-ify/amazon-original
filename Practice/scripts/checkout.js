@@ -1,9 +1,4 @@
-import {
-  cart,
-  addToCart,
-  removeFromCart,
-  calculateCartQuantity,
-} from "../../data/cart.js";
+import { cart, removeFromCart, updateQuantity } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
@@ -47,7 +42,9 @@ function renderCheckoutHtml() {
                     >
                       Qantity:
                       <span
-                        class="product-qnty js-product-qnty"
+                        class="product-qnty js-product-qnty-${
+                          matchingProduct.id
+                        }"
                         >${cartItem.quantity}</span
                       >
                       <span
@@ -150,56 +147,43 @@ function updateCartQuantity() {
   ).innerHTML = ` (<a href="/Practice/tracking.html" class="items-count js-items-count"
             >${cartQuantity} items</a
           >)`;
-  console.log(cartQuantity);
 }
 
 updateCartQuantity();
 
+// Select all the 'Update' element from the web page via DOM.
 const updateEle = document.querySelectorAll(".js-update-link");
+
 updateEle.forEach((update) => {
   update.addEventListener("click", () => {
     const { productId } = update.dataset;
 
-    const updateDeleEle = document.querySelector(
-      `.js-product-quantity-${productId}`
+    const cartContainer = document.querySelector(
+      `.js-cart-container-${productId}`
     );
     const saveEle = document.querySelector(
       `.js-save-quantity-link-${productId}`
     );
-    const inputEle = document.querySelector(`.js-quantity-input-${productId}`);
 
-    updateDeleEle.classList.add("is-editing-quantity");
+    cartContainer.classList.add("is-editing-quantity");
 
     saveEle.addEventListener("click", () => {
-      const itemQnty = Number(inputEle.value);
-      console.log(itemQnty);
-      addToCart(productId, itemQnty);
+      updateQuantity(productId);
+      updateCartQuantity();
+      cartContainer.classList.remove("is-editing-quantity");
+    });
 
-      updateDeleEle.classList.remove("is-editing-quantity");
-      renderCheckoutHtml();
+    const inputEle = document.querySelector(`.js-quantity-input-${productId}`);
+
+    inputEle.addEventListener("keyup", (event) => {
+      if (event.key === "Enter") {
+        updateQuantity(productId);
+        updateCartQuantity();
+        cartContainer.classList.remove("is-editing-quantity");
+      }
     });
   });
 });
-
-// const saveEle = document.querySelectorAll(".save-quantity-link");
-// saveEle.forEach((save) => {
-//   save.addEventListener("click", () => {
-//     const { productId } = save.dataset;
-
-//     const updateDeleEle = document.querySelector(
-//       `.js-product-quantity-${productId}`
-//     );
-//     const inputEle = document.querySelector(`.js-quantity-input-${productId}`);
-
-//     const itemQnty = Number(inputEle.value);
-//     console.log(itemQnty);
-//     addToCart(productId, itemQnty);
-//     updateDeleEle.classList.remove("is-editing-quantity");
-
-//     renderCheckoutHtml();
-//     console.log("save");
-//   });
-// });
 
 // Select all the 'Delete' element from the web page via DOM.
 const deleteEle = document.querySelectorAll(".js-delete-link");
