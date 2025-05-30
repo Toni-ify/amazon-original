@@ -1,6 +1,10 @@
 import { cart, removeFromCart, updateQuantity } from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
+import {
+  deliveryOptions,
+  calculateDeliveryDate,
+} from "../../data/delivery-options.js";
 
 function renderCheckoutHtml() {
   // Check if item in cart matches product in products list. if true use the data in product to generate the checkout html.
@@ -13,128 +17,108 @@ function renderCheckoutHtml() {
       }
     });
 
-    checkoutHTML += `<div class="cart-container js-cart-container-${
-      matchingProduct.id
-    }">
-                <div class="delivery-date-title">
-                  Delivery date: Friday, 4 April
-                </div>
-    
-                <div class="product-details-container">
-                  <div class="product-img-container">
-                    <img
-                      src="/${matchingProduct.image}"
-                      class="product-img"
-                    />
-                  </div>
-    
-                  <div class="product-info">
-                    <div class="product-name margin-bottom">
-                      ${matchingProduct.name}
-                    </div>
-                    <div class="product-price margin-bottom">$${formatCurrency(
-                      matchingProduct.priceCents
-                    )}</div>
-                    <div
-                      class="quantity-update-delete js-product-quantity-${
-                        matchingProduct.id
-                      }"
-                    >
-                      Qantity:
-                      <span
-                        class="product-qnty js-product-qnty-${
-                          matchingProduct.id
-                        }"
-                        >${cartItem.quantity}</span
-                      >
-                      <span
-                        class="update-link link js-update-link" data-product-id="${
-                          matchingProduct.id
-                        }"
-                    
-                        >Update</span
-                      >
-                      <input
-                        class="quantity-input js-quantity-input-${
-                          matchingProduct.id
-                        }"
-                      />
-                      <span
-                        class="save-quantity-link js-save-quantity-link-${
-                          matchingProduct.id
-                        } js-save-quantity"
-                        
-                        data-product-id="${matchingProduct.id}">Save</span
-                      >
-                      <span
-                        class="delete-link link js-delete-link" data-product-id= "${
-                          matchingProduct.id
-                        }"
-                        
-                        >Delete</span
-                      >
-                    </div>
-                  </div>
-    
-                  <div class="delivery-options">
-                    <div class="delivery-option-title">
-                      Choose a delivery option:
-                    </div>
-    
-                    <div
-                      class="delivery-option js-delivery-option"
-                      data-product-id="e43638ce-6aa0-4b85-b27f-e1d07eb678c6"
-                      data-delivery-option-id="1"
-                    >
-                      <input
-                        type="radio"
-                        name="delivery-option-${matchingProduct.id}"
-                        checked=""
-                        class="delivery-option-input"
-                      />
-                      <div>
-                        <div class="delivery-date">Friday, 4 April</div>
-                        <div class="delivery-price">FREE Shipping</div>
-                      </div>
-                    </div>
-                    <div
-                      class="delivery-option js-delivery-option"
-                      data-product-id=""
-                      data-delivery-option-id="2"
-                    >
-                      <input
-                        type="radio"
-                        name="delivery-option-${matchingProduct.id}"
-                        class="delivery-option-input"
-                      />
-                      <div>
-                        <div class="delivery-date">Monday, 31 March</div>
-                        <div class="delivery-price">$4.99 - Shipping</div>
-                      </div>
-                    </div>
-                    <div
-                      class="delivery-option js-delivery-option"
-                      data-product-id=""
-                      data-delivery-option-id="3"
-                    >
-                      <input
-                        type="radio"
-                        name="delivery-option-${matchingProduct.id}"
-                        class="delivery-option-input"
-                      />
-                      <div>
-                        <div class="delivery-date">Thursday, 27 March</div>
-                        <div class="delivery-price">$9.99 - Shipping</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>`;
+    let matchingOption;
+    deliveryOptions.forEach((option) => {
+      if (option.id === cartItem.deliveryOptionId) {
+        matchingOption = option;
+      }
+    });
+
+    console.log(matchingOption);
+
+    checkoutHTML += `
+                   <div class="cart-container js-cart-container-${
+                     matchingProduct.id
+                   }">
+      <div class="delivery-date-title">Delivery date: ${calculateDeliveryDate(
+        matchingOption.deliveryDays
+      )}</div>
+
+      <div class="product-details-container">
+        <div class="product-img-container">
+          <img src="/${matchingProduct.image}" class="product-img" />
+        </div>
+
+        <div class="product-info">
+          <div class="product-name margin-bottom">${matchingProduct.name}</div>
+          <div class="product-price margin-bottom">
+            $${formatCurrency(matchingProduct.priceCents)}
+          </div>
+          <div
+            class="quantity-update-delete js-product-quantity-${
+              matchingProduct.id
+            }"
+          >
+            Qantity:
+            <span class="product-qnty js-product-qnty-${matchingProduct.id}"
+              >${cartItem.quantity}</span
+            >
+            <span
+              class="update-link link js-update-link"
+              data-product-id="${matchingProduct.id}"
+              >Update</span
+            >
+            <input
+              class="quantity-input js-quantity-input-${matchingProduct.id}"
+            />
+            <span
+              class="save-quantity-link js-save-quantity-link-${
+                matchingProduct.id
+              } js-save-quantity"
+              data-product-id="${matchingProduct.id}"
+              >Save</span
+            >
+            <span
+              class="delete-link link js-delete-link"
+              data-product-id="${matchingProduct.id}"
+              >Delete</span
+            >
+          </div>
+        </div>
+
+        <div class="delivery-options">
+          <div class="delivery-option-title">Choose a delivery option:</div>
+          ${deliveryOptionsHtml(matchingProduct, cartItem)}
+           
+        </div>
+      </div>
+    </div>
+              `;
   });
   document.querySelector(".js-order-summary").innerHTML = checkoutHTML;
 }
 
 renderCheckoutHtml();
+
+function deliveryOptionsHtml(matchingProduct, cartItem) {
+  let html = "";
+
+  deliveryOptions.forEach((deliveryOption) => {
+    const deliveryPrice =
+      deliveryOption.priceCents === 0
+        ? "FREE Shipping"
+        : `$${formatCurrency(deliveryOption.priceCents)} - Shipping`;
+    const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
+
+    html += ` 
+      <div class="delivery-option"> 
+        <input
+          type="radio"
+          name="delivery-option-${matchingProduct.id}"
+          ${isChecked ? "checked" : ""}
+          class="delivery-option-input"
+        />
+        <div>
+          <div class="delivery-date">${calculateDeliveryDate(
+            deliveryOption.deliveryDays
+          )}</div>
+          <div class="delivery-price">${deliveryPrice}</div>
+        </div>
+       </div> `;
+  });
+
+  return html;
+}
 
 function updateCartQuantity() {
   let cartQuantity = 0;
