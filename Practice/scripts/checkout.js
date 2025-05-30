@@ -1,4 +1,9 @@
-import { cart, removeFromCart, updateQuantity } from "../../data/cart.js";
+import {
+  cart,
+  removeFromCart,
+  updateQuantity,
+  updateDeliveryOption,
+} from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import {
@@ -17,14 +22,13 @@ function renderCheckoutHtml() {
       }
     });
 
+    // Check if 'deliveryOptionId' is in cartItems using deliveryOptions.
     let matchingOption;
     deliveryOptions.forEach((option) => {
       if (option.id === cartItem.deliveryOptionId) {
         matchingOption = option;
       }
     });
-
-    console.log(matchingOption);
 
     checkoutHTML += `
                    <div class="cart-container js-cart-container-${
@@ -101,7 +105,9 @@ function deliveryOptionsHtml(matchingProduct, cartItem) {
     const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
     html += ` 
-      <div class="delivery-option"> 
+      <div class="delivery-option js-delivery-option"
+      data-product-id="${matchingProduct.id}"
+      data-delivery-option-id="${deliveryOption.id}"> 
         <input
           type="radio"
           name="delivery-option-${matchingProduct.id}"
@@ -180,5 +186,15 @@ deleteEle.forEach((deletehtml) => {
     const container = document.querySelector(`.js-cart-container-${productId}`);
     container.remove();
     updateCartQuantity();
+  });
+});
+
+// Add event listener to all the delivery options.
+document.querySelectorAll(".js-delivery-option").forEach((element) => {
+  console.log(element);
+  element.addEventListener("click", () => {
+    const { productId, deliveryOptionId } = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
+    renderCheckoutHtml();
   });
 });
