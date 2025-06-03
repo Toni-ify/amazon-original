@@ -155,6 +155,7 @@ export function renderOrderSummary() {
         updateCartQuantity();
         cartContainer.classList.remove("is-editing-quantity");
         renderOrderSummary();
+        renderPaymentSummary();
       });
 
       const inputEle = document.querySelector(
@@ -167,6 +168,7 @@ export function renderOrderSummary() {
           updateCartQuantity();
           cartContainer.classList.remove("is-editing-quantity");
           renderOrderSummary();
+          renderPaymentSummary();
         }
       });
     });
