@@ -4,39 +4,34 @@ import {
   updateQuantity,
   updateDeliveryOption,
 } from "../../../data/cart.js";
-import { products } from "../../../data/products.js";
+import { products, getProduct } from "../../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import {
   deliveryOptions,
   calculateDeliveryDate,
-} from "../../../data/delivery-options.js";
+  getDeliveryOption,
+} from "../../../data/deliveryOptions.js";
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 export function renderOrderSummary() {
-  function renderCheckoutHtml() {
-    // Check if item in cart matches product in products list. if true use the data in product to generate the checkout html.
-    let checkoutHTML = "";
-    cart.forEach((cartItem) => {
-      let matchingProduct;
-      products.forEach((product) => {
-        if (product.id === cartItem.productId) {
-          matchingProduct = product;
-        }
-      });
+  // Check if item in cart matches product in products list. if true use the data in product to generate the checkout html.
+  let checkoutHTML = "";
+  cart.forEach((cartItem) => {
+    const productId = cartItem.productId;
 
-      // Check if 'deliveryOptionId' is in cartItems using deliveryOptions.
-      let matchingOption;
-      deliveryOptions.forEach((option) => {
-        if (option.id === cartItem.deliveryOptionId) {
-          matchingOption = option;
-        }
-      });
+    let matchingProduct = getProduct(productId);
 
-      checkoutHTML += `
+    // Check if 'deliveryOptionId' is in cartItems using deliveryOptions.
+    const deliveryOptionId = cartItem.deliveryOptionId;
+
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
+
+    checkoutHTML += `
                    <div class="cart-container js-cart-container-${
                      matchingProduct.id
                    }">
       <div class="delivery-date-title">Delivery date: ${calculateDeliveryDate(
-        matchingOption.deliveryDays
+        deliveryOption.deliveryDays
       )}</div>
 
       <div class="product-details-container">
@@ -89,11 +84,8 @@ export function renderOrderSummary() {
       </div>
     </div>
               `;
-    });
-    document.querySelector(".js-order-summary").innerHTML = checkoutHTML;
-  }
-
-  renderCheckoutHtml();
+  });
+  document.querySelector(".js-order-summary").innerHTML = checkoutHTML;
 
   function deliveryOptionsHtml(matchingProduct, cartItem) {
     let html = "";
@@ -142,7 +134,7 @@ export function renderOrderSummary() {
 
   updateCartQuantity();
 
-  // Select all the 'Update' element from the web page via DOM.
+  // Select all the 'Update' elements from the web page via DOM.
   const updateEle = document.querySelectorAll(".js-update-link");
 
   updateEle.forEach((update) => {
@@ -162,6 +154,7 @@ export function renderOrderSummary() {
         updateQuantity(productId);
         updateCartQuantity();
         cartContainer.classList.remove("is-editing-quantity");
+        renderOrderSummary();
       });
 
       const inputEle = document.querySelector(
@@ -173,6 +166,7 @@ export function renderOrderSummary() {
           updateQuantity(productId);
           updateCartQuantity();
           cartContainer.classList.remove("is-editing-quantity");
+          renderOrderSummary();
         }
       });
     });
@@ -191,6 +185,7 @@ export function renderOrderSummary() {
       );
       container.remove();
       updateCartQuantity();
+      renderOrderSummary();
     });
   });
 
@@ -202,4 +197,5 @@ export function renderOrderSummary() {
       renderOrderSummary();
     });
   });
+  renderPaymentSummary();
 }
