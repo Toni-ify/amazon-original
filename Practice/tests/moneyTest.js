@@ -4,7 +4,7 @@ import { formatCurrency } from "../scripts/utils/money.js";
 
 // Group of related tests is called 'test suite'.
 
-console.log("test suit: formatCurrency");
+console.log("test suite: formatCurrency");
 
 console.log("converts cents into dollars");
 
