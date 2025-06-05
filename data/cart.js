@@ -1,18 +1,24 @@
-export let cart = JSON.parse(localStorage.getItem("cart"));
+export let cart;
 
-if (cart === null) {
-  cart = [
-    {
-      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-      quantity: 1,
-      deliveryOptionId: "1",
-    },
-    {
-      productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
-      quantity: 1,
-      deliveryOptionId: "2",
-    },
-  ];
+loadFromStorage();
+
+export function loadFromStorage() {
+  cart = JSON.parse(localStorage.getItem("cart"));
+
+  if (cart === null) {
+    cart = [
+      {
+        productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+        quantity: 1,
+        deliveryOptionId: "1",
+      },
+      {
+        productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+        quantity: 1,
+        deliveryOptionId: "2",
+      },
+    ];
+  }
 }
 
 //  {
@@ -25,7 +31,7 @@ export function saveToStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-export function addToCart(productId, itemQnt) {
+export function addToCart(productId) {
   // Check if product in cart.
   let matchingItem;
   cart.forEach((cartItem) => {
@@ -36,11 +42,11 @@ export function addToCart(productId, itemQnt) {
 
   // If product in cart, update the quantity or add new product if not found.
   if (matchingItem) {
-    matchingItem.quantity += itemQnt;
+    matchingItem.quantity += 1;
   } else {
     cart.push({
       productId: productId,
-      quantity: itemQnt,
+      quantity: 1,
     });
   }
 
@@ -74,9 +80,26 @@ export function updateQuantity(productId) {
   const sumQuantity = oldQuantity + newQuantity;
   productQuantity.textContent = sumQuantity;
 
-  addToCart(productId, newQuantity);
+  // addToCart(productId, newQuantity);
+  updateCartProductQuantity(productId, newQuantity);
 
   inputEle.value = "";
+}
+
+export function updateCartProductQuantity(productId, quantity) {
+  // Check if product in cart.
+  let matchingItem;
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  // If product in cart, update the quantity or add new product if not found.
+  if (matchingItem) {
+    matchingItem.quantity += quantity;
+  }
+  saveToStorage();
 }
 
 export function updateDeliveryOption(productId, deliveryOptionId) {

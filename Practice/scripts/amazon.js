@@ -1,8 +1,13 @@
-import { cart, addToCart, calculateCartQuantity } from "../../data/cart.js";
+import {
+  cart,
+  addToCart,
+  updateCartProductQuantity,
+  calculateCartQuantity,
+} from "../../data/cart.js";
 import { products } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-function renderProductsHtml() {
+function homePage() {
   const productsEle = document.querySelector(".js-products-container");
   let html = "";
   products.forEach((product) => {
@@ -62,52 +67,54 @@ function renderProductsHtml() {
   });
 
   productsEle.innerHTML = html;
-}
 
-renderProductsHtml();
-
-function showHiddenContent(productId) {
-  // Get the hidden content element via DOM.
-  const hiddenContent = document.querySelector(
-    `.js-added-to-cart-${productId}`
-  );
-
-  // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
-  hiddenContent.style.opacity = 1; // Show content
-  setTimeout(() => {
-    hiddenContent.style.opacity = 0;
-  }, 1000); // Hide it after 1 second
-  console.log(cart);
-}
-
-function updateCartQuantity() {
-  // Sum total product quantities in the cart list.
-  let cartQuantity = 0;
-  cart.forEach((cartItem) => {
-    cartQuantity += cartItem.quantity;
-  });
-
-  // Show the total product quantity on the web page via DOM.
-  document.querySelector(".js-cart-count").innerHTML = cartQuantity;
-}
-updateCartQuantity();
-
-const buttonElements = document.querySelectorAll(".js-cart-btn");
-
-buttonElements.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    const { productId } = button.dataset;
-
-    // Get the value inside the selector element via the DOM.
-    let itemQnt;
-    const quantitySelectorEle = document.querySelector(
-      `.js-quantity-selector-${productId}`
+  function showHiddenContent(productId) {
+    // Get the hidden content element via DOM.
+    const hiddenContent = document.querySelector(
+      `.js-added-to-cart-${productId}`
     );
-    itemQnt = Number(quantitySelectorEle.value);
 
-    // Get item and add to cart.
-    addToCart(productId, itemQnt);
-    updateCartQuantity();
-    showHiddenContent(productId);
+    // Show 'Added' content on the web page when 'Add to Cart' button is clicked.
+    hiddenContent.style.opacity = 1; // Show content
+    setTimeout(() => {
+      hiddenContent.style.opacity = 0;
+    }, 1000); // Hide it after 1 second
+  }
+
+  function displayCartQuantity() {
+    // Sum total product quantities in the cart list.
+    let cartQuantity = 0;
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+    });
+
+    // Show the total product quantity on the web page via DOM.
+    document.querySelector(".js-cart-count").innerHTML = cartQuantity;
+  }
+  displayCartQuantity();
+
+  const buttonElements = document.querySelectorAll(".js-cart-btn");
+
+  buttonElements.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      const { productId } = button.dataset;
+
+      // Get the value inside the selector element via the DOM.
+      let itemQnt;
+      const quantitySelectorEle = document.querySelector(
+        `.js-quantity-selector-${productId}`
+      );
+      itemQnt = Number(quantitySelectorEle.value);
+
+      // Get item and add to cart.
+      addToCart(productId);
+
+      // updateCartProductQuantity(productId, itemQnt);
+
+      showHiddenContent(productId);
+      displayCartQuantity();
+    });
   });
-});
+}
+
+homePage();
