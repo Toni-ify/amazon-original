@@ -27,9 +27,9 @@ export function renderOrderSummary() {
     const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     checkoutHTML += `
-                   <div class="cart-container js-cart-container-${
-                     matchingProduct.id
-                   }">
+      <div class="cart-container js-cart-container js-cart-container-${
+        matchingProduct.id
+      }">
       <div class="delivery-date-title">Delivery date: ${calculateDeliveryDate(
         deliveryOption.deliveryDays
       )}</div>
@@ -44,35 +44,38 @@ export function renderOrderSummary() {
           <div class="product-price margin-bottom">
             $${formatCurrency(matchingProduct.priceCents)}
           </div>
-          <div
-            class="quantity-update-delete js-product-quantity-${
-              matchingProduct.id
-            }"
-          >
-            Qantity:
-            <span class="product-qnty js-product-qnty-${matchingProduct.id}"
-              >${cartItem.quantity}</span
-            >
-            <span
-              class="update-link link js-update-link"
-              data-product-id="${matchingProduct.id}"
-              >Update</span
-            >
-            <input
-              class="quantity-input js-quantity-input-${matchingProduct.id}"
-            />
-            <span
-              class="save-quantity-link js-save-quantity-link-${
-                matchingProduct.id
-              } js-save-quantity"
-              data-product-id="${matchingProduct.id}"
-              >Save</span
-            >
-            <span
-              class="delete-link link js-delete-link"
-              data-product-id="${matchingProduct.id}"
-              >Delete</span
-            >
+          <div class="quantity-update-delete  js-product-quantity-${
+            matchingProduct.id
+          }">
+                <span>
+                  Quantity:
+                  <span class="product-qnty js-product-qnty-${
+                    matchingProduct.id
+                  }"
+                    >${cartItem.quantity}
+                  </span>
+                </span>
+                <span class="update-link link js-update-link" data-product-id="${
+                  matchingProduct.id
+                }">
+                    Update
+                </span>
+                <input class="quantity-input js-quantity-input-${
+                  matchingProduct.id
+                }"/>
+                <span class="save-quantity-link js-save-quantity-link-${
+                  matchingProduct.id
+                } js-save-quantity"
+                data-product-id="${matchingProduct.id}">
+                  Save
+                </span>
+                <span
+                  class="delete-link link js-delete-link js-delete-link-${
+                    matchingProduct.id
+                  }"
+                  data-product-id="${matchingProduct.id}">
+                    Delete
+                  </span>
           </div>
         </div>
 
@@ -132,7 +135,7 @@ export function renderOrderSummary() {
           >)`;
   }
 
-  updateCartQuantity();
+  // updateCartQuantity();
 
   // Select all the 'Update' elements from the web page via DOM.
   const updateEle = document.querySelectorAll(".js-update-link");
@@ -186,7 +189,7 @@ export function renderOrderSummary() {
         `.js-cart-container-${productId}`
       );
       container.remove();
-      updateCartQuantity();
+      // updateCartQuantity();
       renderOrderSummary();
       renderPaymentSummary();
     });
