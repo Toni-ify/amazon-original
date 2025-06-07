@@ -26,7 +26,7 @@ function homePage() {
           <div class="rating-and-count">
             <div class="rating-container">
               <img
-                src="/images/ratings/rating-${product.rating.stars * 10}.png"
+                src="${product.getStarsUrl()}"
                 alt="rating-image"
                 class="rating"
               />
@@ -34,7 +34,7 @@ function homePage() {
             <div class="count">${product.rating.count}</div>
           </div>
 
-          <div class="price">$${formatCurrency(product.priceCents)}</div>
+          <div class="price">$${product.getPrice()}</div>
 
           <div class="product-quantity-container">
             <select
