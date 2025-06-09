@@ -49,6 +49,8 @@ function homePage() {
             </select>
           </div>
         </div>
+
+        ${product.extraInfoHTML()}
         <div
           class="hidden-added-to-cart js-added-to-cart-${product.id}"
         >
