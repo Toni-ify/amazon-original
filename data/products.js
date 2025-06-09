@@ -10,7 +10,7 @@ export function getProduct(productId) {
   return matchingProduct;
 }
 
-class Product {
+export class Product {
   id;
   image;
   name;
@@ -54,6 +54,33 @@ class Clothing extends Product {
     </a>`;
   }
 }
+
+// const date = new Date();
+// console.log(date);
+
+/*
+console.log(this);
+const object = {
+  a: 2,
+  b: this.a,
+};
+console.log(object);
+*/
+
+/*
+function logThis() {
+  console.log(this);
+}
+logThis();
+logThis.call("hello");
+
+const object2 = {
+  method: () => {
+    console.log(this);
+  },
+};
+object2.method();
+*/
 
 export const products = [
   {
