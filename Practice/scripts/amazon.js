@@ -4,10 +4,12 @@ import {
   updateCartProductQuantity,
   calculateCartQuantity,
 } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { products, loadProducts } from "../../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-function homePage() {
+loadProducts(renderProductsGrid);
+
+function renderProductsGrid() {
   const productsEle = document.querySelector(".js-products-container");
   let html = "";
   products.forEach((product) => {
@@ -119,4 +121,4 @@ function homePage() {
   });
 }
 
-homePage();
+renderProductsGrid();
